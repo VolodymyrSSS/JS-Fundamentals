@@ -1,8 +1,8 @@
 console.log("Topic: JS, Functions, part 1");
 
-// =================================== 01 ==================================
+// 😒============================== 01 ===================================
 // Що таке ключове слово "this"? Як воно визначається?
-
+// Answer:
 /* У більшості випадків ключове слово "this" визначається тим як функція
    була викликана. Воно не може бути визначено під час виконання функції
    та може мати різні значення кожен раз коли функція викликається. 
@@ -14,11 +14,11 @@ console.log("Topic: JS, Functions, part 1");
    1. Ключове слово "this" на глобальному рівні (global scope):
    Коли функції виконуються в глобальній області видимості, значення "this"
    є об’єктом "Window". Це тому, що коли ми викликаємо функцію в глобальній
-   області видимості, за замовчуванням вона викликається для об'єкта "Window".
+   області видимості, за замовчуванням вона викликається для об’єкта "Window".
    У строгому режимі значення "this" у глобальному контексті буде "undefined".
    var myFunciton = function(){
-      console.log(this); // Output: Window object / undefined (in strict mode)
-      console.log(this=== window); // Output: true бо запис myFunction() є еквівалентрним запису window.myFuntion()
+      console.log(this); // Window чи undefined (в строгому режимі)
+      console.log(this=== window); // true бо запис myFunction() є еквівалентрним запису window.myFuntion()
    }
    myFunction();
 
@@ -95,9 +95,8 @@ console.log("Topic: JS, Functions, part 1");
    на якому ми клацнули.
 */
 
-// =================================== 02 ==================================
-/* 
-   Маємо функцію introduce, яка використовує спеціальне ключове слово 'this'
+// 😒============================== 02 ===================================
+/* Маємо функцію introduce, яка використовує спеціальне ключове слово 'this'
    для передачі контенту title, що визначений в об’єктах lecturer та student.
    Покажіть, як викликати цю функцію із цим контентом та інших аргументів
    використавши метод call()? Іншими аргументами функції є ім’я та фамілія:
@@ -122,9 +121,8 @@ introduce.call(lecturer, "Derek", "Asencheim"); // "Hello, I am Dr. Derek Asench
 introduce.call(student, "Nike", "Terner"); // "Hello, I am student Nike Terner."
 introduce.call(student, "Mark-Andre", "Machony"); // "Hello, I am student Mark-Andre Machony."
 
-// =================================== 03 ==================================
-/* 
-   Маємо функцію greet, яка використовує спеціальне ключове слово 'this' для
+// 😒============================== 03 ===================================
+/* Маємо функцію greet, яка використовує спеціальне ключове слово 'this' для
    передачі контенту title, що визначений в об’єктi agent. Покажіть, як викликати
    цю функцію із цим контентом та іншими аргументами використавши метод apply?
    Інші аргументи функції є вітання різними мовами та ім’я агента з нерухомості:
@@ -152,9 +150,8 @@ greet.apply(agent, ["Gruß!", "Fritz"]); // Gruß!, real-estate agent Fritz
 greet.apply(agent, ["Saludo!", "Carlos"]); // Saludo!, real-estate agent Carlos
 greet.apply(agent, ["挨拶！", "Saki"]); // 挨拶!, real-estate agent Saki
 
-// =================================== 04 ==================================
-/* 
-   Маємо об’єкт player, який параметрами має ім’я (name) і рівень здоров’я (health)
+// 😒============================== 04 ===================================
+/* Маємо об’єкт player, який параметрами має ім’я (name) і рівень здоров’я (health)
    та метод, що обчислює втрату рівня здоров’я гравця, що використовує ключове
    слово "this" для доступу до параметрів цього об’єкта.
    Додайте метод getStatus до об’єкта player, який повертає рядок з іменем та станом
@@ -180,7 +177,7 @@ const player = {
 player.takeDamage(30);
 console.log(player.getStatus()); // Knight has 70 health
 
-// =================================== 05 ==================================
+// 😒============================== 05 ===================================
 /* Створіть анонімну функцію, яка повинна вивести повідомлення 'Some message'
    у коноль. ця функція є обробником події click для кнопки. Також виведіть у
    консоль, що показує ключове слово this.
@@ -211,7 +208,7 @@ button.addEventListener("click", handler2);
   button.addEventListener("click", handler3);
 })();
 
-// =================================== 06 ==================================
+// 😒============================== 06 ===================================
 /* Для чого використовують 'сlosure' (замикання) в JavaScript? Покажіть
    сутність замикання на прикладі використавши для цього дані:
    function outerFunction(){}, function innerFunction() {},
@@ -239,42 +236,57 @@ function outerFunction() {
 const closure = outerFunction();
 closure(); // I am from outer function
 
-// =================================== 07 ==================================
+// 😒============================== 07 ===================================
 /* Створіть функцію conc, яка повинна конкатенувати значення двух параметрів
    a і b та повертає рядок. Для рішення використайте Function Declaration
    Statement (FDS). Для розуміння FDS викликайте функцію до її створення.
-   Тестові дані: a = '1', b = '1', result = '11' або a = 1, b = 1, result = '11'
+   Тестові дані: a = '1', b = '1', result1 = '11' або a = 1, b = 1, result2 = '11'
+   Потім на основі рішення, створіть варіант конструкції IIFE, за допомогою
+   якої буде виконуватись функція conc. Аргументи IIFE для візміть довільні.
 */
-// Solution via converting to string:
-let result1 = conc("1", "1"); // викликали до створення
-console.log(result1); // 11
-let result2 = conc(1, 1); // викликали до створення
-console.log(result2); // 11
-// створюємо функцію використовуючи вбудований String() метод
-function conc(a, b) {
+// викликали до створення:
+let result1 = conc1("1", "1");
+console.log(result1); // "11"
+
+// Solution via String():
+function conc1(a, b) {
   return String(a) + String(b);
 }
 
-// Solution via шаблонні строки (завжди повертають рядок символів):
+// викликали до створення
+let result2 = conc2(1, 1);
+console.log(result2); // "11"
+
+// Solution via template strings:
 function conc2(a, b) {
-  return `${a}${b}`;
+  return `${a}${b}`; // шаблонні строки завжди повертають рядок символів
 }
 
 // Solution via object's metod:
 function createSomeObj() {
   return {
-    conc: conc3,
+    conc3: conc,
   };
 
-  function conc3(a, b) {
+  function conc(a, b) {
     return `${a}${b}`;
   }
 }
-console.log(createSomeObj().conc(1, 1)); // 11
+console.log(createSomeObj().conc3("1", "1")); // "11"
+console.log(createSomeObj().conc3(1, 1)); // "11"
 
-// =================================== 08 ==================================
-/* Створіть функцію comp, яка повинна порівнювати значення двох параметрів a
-   та b і повертати 1, якщо вони рівні та -1, якщо вони не рівні. У своєму
+// Solution via IIFE:
+(function conc4(a, b) {
+  console.log(String(a) + String(b)); // "42"
+})(4, 2);
+// або
+(function conc5(a, b) {
+  console.log(`${a}${b}`); // "42"
+})("4", "2");
+
+// 😒============================== 08 ===================================
+/* Створіть функцію comp, яка повинна порівнювати значення двох параметрів
+   a та b і повертати 1, якщо вони рівні та -1, якщо вони не рівні. У своєму
    рішенні застосуйте Function Definition Expression (FDE). Викликайте
    функцію до її створення. Для тестування візьміть такі дані:
    a = 'abc', b = 'abc', result = 1 та a = 'abC', b = 'abc', result = -1
@@ -294,34 +306,34 @@ function comp(a, b) {
   // return a === b ? 1 : -1;
 }
 
-// =================================== 09 ==================================
+// 😒============================== 09 ===================================
 /* Вкажіть значення за замовчуванням для параметрів функції greet, якщо вони 
   не були визначені або не були надані.
 */
 // Solution via OR (||) operator:
-function greet(name, greeting) {
+function greet1(name, greeting) {
   name = name || "Guest";
   greeting = greeting || "Hello";
   console.log(`${greeting}, ${name}!`);
 }
-greet(); // Output: Hello, Guest!
-greet("Eve"); // Output: Hello, Eve!
+greet1(); // Output: Hello, Guest!
+greet1("Eve"); // Output: Hello, Eve!
 
-// solution via assigning default values in the parameters:
-function greet1(name = "Guest", greeting = "Hello") {
+// Solution via assigning default values in the parameters:
+function greet2(name = "Guest", greeting = "Hello") {
   console.log(`${greeting}, ${name}!`);
 }
-console.log(greet1()); // Output: Hello, Guest!
-console.log(greet1("Frank")); // Output: Hello, Frank!
-console.log(greet1("Grace", "Hi")); // Output: Hi, Grace!
+console.log(greet2()); // Output: Hello, Guest!
+console.log(greet2("Frank")); // Output: Hello, Frank!
+console.log(greet2("Grace", "Hi")); // Output: Hi, Grace!
 
-// =================================== 10 ==================================
+// 😒============================== 10 ===================================
 /* В нас є функція greet(), яка повертає дефолтне значення у разі, якщо не
    було отримано аргумент. Перепишіть її в іншому варіанті використавши оператори
    if..else та оператор "АБО" (||).
 */
 // solution via if..else operators:
-function greet2(name) {
+function greet3(name) {
   let displayName;
   if (name === null || name === undefined || name === "") {
     displayName = "Guest";
@@ -330,594 +342,1186 @@ function greet2(name) {
   }
   console.log(`Hello, ${displayName}!`);
 }
-greet2("Alice"); // Output: Hello, Alice!
-greet2(null); // Output: Hello, Guest!
+greet3("Alice"); // Output: Hello, Alice!
+greet3(null); // Output: Hello, Guest!
 
 // solution via ||-operator:
 /* Ми можемо використовувати логічний оператор АБО для присвоєння значення за замовчуванням,
   якщо перший операнд має falsy значення (null, undefined, 0, "", false). */
-function greet3(name) {
+function greet4(name) {
   let displayName = name || "Guest";
   console.log(`Hello, ${displayName}!`);
 }
 
-greet3("Ellis"); // Output: Hello, Ellis!
-greet3(0); // Output: Hello, Guest!
-greet3(""); // Output: Hello, Guest!
+greet4("Ellis"); // Output: Hello, Ellis!
+greet4(0); // Output: Hello, Guest!
+greet4(""); // Output: Hello, Guest!
 
-// ============================Task 17===================================
-// UA: Створіть масив з цілих чисел. Напишіть функцію, яка на основі
-//     створеного масиву, буде відображаи цей масив в бінарному, восьмирічному
-//     та шістнадцятирічному виді. Виведіть ці масиви у консоль.
-// EN: Create an array of integers. Write a function that, based on the created
-//     array, will display this array in binary, octal and sixteenth format.
-//     Output these arrays to the console.
-
-// let arr = [24, 42, 254, 320, 4, 17];
-
-// const convertToStrRadix = (number, radix) => number.toString(radix);
-// console.log(convertToStrRadix(6, 2)); // 110 - вірно, працює
-
-// let arrBinary = [...arr].map(function (item, i, arr) {
-// 	return convertToStrRadix(item, 2);
-// });
-// let arrX8 = [...arr].map(function (item, i, arr) {
-// 	return convertToStrRadix(item, 8);
-// });
-// let arrX16 = [...arr].map(function (item, i, arr) {
-// 	return convertToStrRadix(item, 16);
-// });
-// console.log(arrBinary);
-// console.log(arrX8);
-// console.log(arrX16);
-
-// Task 5. FC
-// UA: Об'явіть дві змінні для рядкових символів: params і body та надайте їм такі значення,
-//     які  будуть представляти собою список параметрів та тіло майбутньої функції.
-//     Потім створіть функцію, яка використовує цю інформацію, за допомогою
-//     Function Constructor (FC).
-//     Викличте цю функцію.
-// EN: Declare two string variables: params and body and initialize them with string values,
-//     which represent the list of parameters and the body of future function.
-//     Create function using these variables with help of Function Constructor (FC).
-//     Call this function.
-
-// const params = 'a, b';
-// const body = 'return a + b;';
-
-// const myFunction = new Function(params, body);
-
-// const result = myFunction(2, 3);
-// console.log(result);
-
-// Task 6. ArF
-// UA: Об'явіть масив arr = [1, 8, 3, 5, 12, 7, 9, 11].
-//     Використовуючи стрілкові функції створіть новий масив з елементів elem * elem,
-//     які меньше 100 та відсортуйте цей масив по збільшенню.
-//     Виведіть результат у консоль.
-// EN: Declare an array arr = [1, 8, 3, 5, 12, 7, 9, 11]
-//     Using arrow functions create new array which contains elem * elem.
-//     These elements should be less than 100, sort it in ascending order.
-//     Display the result in the console.
-
-// const arr = [1, 8, 3, 5, 12, 7, 9, 11];
-
-// const squaredArray = arr
-// 	.map((elem) => elem * elem)
-// 	.filter((elem) => elem < 100)
-// 	.sort((a, b) => a - b);
-
-// console.log(squaredArray); // [1, 9, 25, 49, 64, 81]
-
-// =====================Task 07===================================
-// UA: Будь ласка, поясніть, як працює функція callback, і наведіть
-//     декілька прикладів.
-// EN: Please explain what a callback function is and give a few simple
-//     examples.
-
-// solution:
-/* A callback function is a function that is passed as an argument 
-  to another function and executed after an operation completes. Below 
-  is a first example of a simple callback function that logs into the console
-  after performing a few operations:
+// 😒============================== 11 ===================================
+/* Маємо масив цілих чисел. Напишіть функцію, яка на основі створеного
+   масиву, буде відображаи цей масив в бінарному, восьмирічному та
+   шістнадцятирічному виді. Виведіть ці масиви у консоль.
 */
-// function modifyArray(arr, callback) {
-// 	arr.push(100);
-// 	callback(arr); // Pass the 'arr' variable as an argument
-// }
+let arr1 = [24, 42, 254, 320, 4, 17];
 
-// const array = [1, 2, 3, 4, 5];
-// modifyArray(array, function (arr) {
-// 	// accept 'arr' as a parameter in the callback
-// 	console.log('array has been modified: ', arr); // array has been modified: (6) [1, 2, 3, 4, 5, 100]
-// });
+const convertToStrRadix = (number, radix) => number.toString(radix);
+console.log(convertToStrRadix(6, 2)); // 110 - вірно, працює
 
-/*Here is a second example to destinguish high order function and callback function*/
-// function add(a, b) {
-// 	return a + b;
-// }
-// function divide(a, b) {
-// 	return a / b;
-// }
-// function calculate(x, y, operation) {
-// 	return operation(x, y);
-// }
-// check usage
-// console.log(calculate(40, 2, add)); // 42
-// console.log(calculate(40, 2, divide)); // 20
-// =====================Task 08===================================
-// UA: Ми маємо рядок string як речення. Створіть функцію findVowels
-//     яка підрахує число голосних букв у цьому реченні.
-// EN: We have the string. Create a function findVowels that
-//     counts the number of vowels in this string.
+let arrBinary = [...arr1].map(function (item, i, arr) {
+  return convertToStrRadix(item, 2);
+});
 
-// let string = 'As sly as a FOX, as strong as an OX';
+let arrX8 = [...arr1].map(function (item, i, arr) {
+  return convertToStrRadix(item, 8);
+});
 
-// // solution via uincludes() method and for..of loop:
-// const findVowels = (str) => {
-// 	let count = 0;
-// 	const vowels = ['a', 'e', 'i', 'o', 'u'];
-// 	for (let char of str.toLowerCase()) {
-// 		if (vowels.includes(char)) {
-// 			count++;
-// 		}
-// 	}
-// 	return count;
-// };
-// findVowels(string); // 9
+let arrX16 = [...arr1].map(function (item, i, arr) {
+  return convertToStrRadix(item, 16);
+});
 
-// Task 7. IIFE
-// UA: Створіть конструкцію, за допомогою якої буде виконана раніше реалізована
-//     функція conc.
-// EN: Create a construction which allows to run the above function conc.
+console.log(arrBinary); // ['11000', '101010', '11111110', '101000000', '100', '10001']
+console.log(arrX8); // ['30', '52', '376', '500', '4', '21']
+console.log(arrX16); // ['18', '2a', 'fe', '140', '4', '11']
 
-// const conc = (a, b) => String(a) + String(b);
+// 😒============================== 12 ===================================
+/* Маємо дві змінні для рядкових символів: params і body. Надайте їм
+   такі значення, які будуть представляти собою список параметрів та тіло
+   майбутньої функції. Потім створіть функцію, яка використовує цю інформацію,
+   за допомогою Function Constructor (FC). Викличте цю функцію.
+*/
+const params = "a, b";
+const body = "return a + b;";
 
-// (function conc(a, b) {
-// 	console.log(`${a}${b}`);
-// })(4, 2);
+const myFunction = new Function(params, body);
+const result = myFunction(2, 3);
 
-// (function conc(a, b) {
-// 	console.log(`${a}${b}`);
-// })('4', '2');
+console.log(result); // 5
 
-// Task 8. Arguments Object, Rest
-// UA: Створіть функцію parts, яка отримує невідому кількість параметрів.
-//     Кожен параметр – це група слово-виразів (речення).
-//     Функція повинна вирізати з параметра підрядок, починаючи з символу двікрапки - (:)
-//     та закінчуватись символом крапка - (.).
-//     Функція повинна повертати масив з таких вирізаних підрядків.
-//     Використовуйте Function Definition Expression (FDE).
-//     Дані для перевірки роботи:
-//     param1 = "This is the first sentence. This is a sentence with a list of items:
-//               cherries, oranges, apples, bananas."
-//     param2 = "This is the second sentence. This is a sentence with a list of items:
-//               red, blue, yellow, black."
-//     result = ["cherries, oranges, apples, bananas", "red, blue, yellow, black"].
-// EN: Create a function parts, which takes unknown quantity of parameters.
-//     Each parameter is a group of sentances.
-//     The function should cut out the substring from the parameter, starting with the colon (:)
-//     and ending with a period (.) character.
-//     The function should return an array of substrings.
-//     Use Function Definition Expression (FDE).
-//     Test Data:
-//     param1 = "This is the first sentence. This is a sentence with a list of items:
-//               cherries, oranges, apples, bananas."
-//     param2 = "This is the second sentence. This is a sentence with a list of items:
-//               red, blue, yellow, black."
-//     result = ["cherries, oranges, apples, bananas", "red, blue, yellow, black"].
+// 😒============================== 13 ===================================
+/* Маємо масив arr. Використовуючи стрілкові функції створіть новий масив
+   з елементів elem * elem, які меньше 100 та відсортуйте цей масив по
+   збільшенню. Виведіть результат у консоль.
+*/
+const arr2 = [1, 8, 3, 5, 12, 7, 9, 11];
 
-// const param1 =
-// 	'This is the first sentence. This is a sentence with a list of items: cherries, oranges, apples, bananas.';
-// const param2 =
-// 	'This is the second sentence. This is a sentence with a list of items: red, blue, yellow, black.';
+const squaredArray = arr2
+  .map((elem) => elem * elem)
+  .filter((elem) => elem < 100)
+  .sort((a, b) => a - b);
 
-// // solution via 'arguments'
-// const parts = function () {
-// 	const result = [];
+console.log(squaredArray); // [1, 9, 25, 49, 64, 81]
 
-// 	for (let i = 0; i < arguments.length; i++) {
-// 		const param = arguments[i];
-// 		const startIndex = param.indexOf(':') + 1; // взяти з наступного після ':'
-// 		const endIndex = param.indexOf('.', startIndex); // може закінчуватись як на '.' так і на ':'
-// 		console.log(endIndex);
-// 		const substring = param.substring(startIndex, endIndex).trim();
-// 		result.push(substring);
-// 	}
-// 	return result;
-// };
+// 😒============================== 14 ===================================
+/* Будь ласка, поясніть, як працює функція callback, і наведіть декілька
+   прикладів.
+*/
+// Answer:
+/* Функція зворотного виклику (callback-функція) — це функція, яка передається
+   як аргумент іншій функції та виконується після завершення певної операції.
+   Нижче наведено перший приклад простої функції зворотного виклику, яка виводить
+   повідомлення в консоль після виконання кількох операцій:
+*/
+function modifyArray(arr, callback) {
+  arr.push(100);
+  callback(arr); // тут передаємо змінну 'arr' як аргумент
+}
 
-// console.log(parts(param1, param2));
+const array1 = [1, 2, 3, 4, 5];
+modifyArray(array1, function (arr) {
+  // тут передаємо 'arr' як параметр в колбек функцію
+  console.log("array has been modified: ", arr); // array has been modified: (6) [1, 2, 3, 4, 5, 100]
+});
 
-// // other solution via 'arguments'
-// const parts = function () {
-// 	// console.log(arguments);
-// 	// console.log([...arguments]); // у виді масиву
-// 	// console.log(Array.from(arguments)); // у виді масиву
-// 	// Array.prototype.forEach.call(arguments, (a) => console.log(a)); // у виді масиву
+// Here is a second example to destinguish high order function and callback function
+function add(a, b) {
+  return a + b;
+}
+function divide(a, b) {
+  return a / b;
+}
+function calculate(x, y, operation) {
+  return operation(x, y);
+}
+console.log(calculate(40, 2, add)); // 42
+console.log(calculate(40, 2, divide)); // 20
 
-// 	const res = [];
+// 😒============================== 15 ===================================
+/* Ми маємо рядок string як речення. Створіть функцію findVowels яка
+   підрахує число голосних букв у цьому реченні.
+*/
+let string1 = "As sly as a FOX, as strong as an OX";
 
-// 	// ітеруємо по елементам 'arguments'
-// 	for (let a of arguments) {
-// 		// console.log(a);
-// 		const tmp = a.split(': ')[1]; // масив елементів по роздільнику ': ' та берем вираз після ':'
-// 		res.push(tmp.split('.')[0]); // масив елементів по роздільнику '.' та берем вираз до '.' і додаєм до новостворюваного масиву
-// 	}
-// 	console.log(res);
-// };
+// Solution via uincludes() method and for..of loop:
+const findVowels = (str) => {
+  let count = 0;
+  const vowels = ["a", "e", "i", "o", "u"];
+  for (let char of str.toLowerCase()) {
+    if (vowels.includes(char)) {
+      count++;
+    }
+  }
+  return count;
+};
+console.log(findVowels(string1)); // 9
 
-// console.log(parts(param1, param2));
+// 😒============================== 16 ===================================
+/* Створіть функцію parts, яка отримує невідому кількість параметрів. Кожен
+   параметр – це група слово-виразів (речення). Функція повинна вирізати з
+   параметра підрядок, починаючи з символу двікрапки - (:) та закінчуватись
+   символом крапка - (.) та повертає повертати масив з потрібних вирізаних
+   підрядків. Приклад:
+   param1 = "This is the first sentence. This is a sentence with a list of
+             items: cherries, oranges, apples, bananas."
+   param2 = "This is the second sentence. This is a sentence with a list of
+             items: red, blue, yellow, black."
+   result = ["cherries, oranges, apples, bananas", "red, blue, yellow, black"].
+*/
+const param1 =
+  "This is the first sentence. This is a sentence with a list of items: cherries, oranges, apples, bananas.";
+const param2 =
+  "This is the second sentence. This is a sentence with a list of items: red, blue, yellow, black.";
 
-// via ...rest
+// Solution via pseudo parameters 'arguments':
+const parts1 = function () {
+  const result = [];
 
-// =====================Task 09===================================
-// UА: Є масив fruits з елементами які повторяються. Потрібно дізнатись,
-//     скільки разів кожний елемент зустрічається у цьому масиві.
-//     Для цього створіть функцію countFruits яка буде
-//     повертати об'єкт у якого ключем буде елемент масиву,
-//     а його значенням - число повторень цього елементу в масиві.
-// EN: There is an array of fruits with repeating elements in it.
-//     You need to find out how many times each element occurs in this
-//     array. To do this, create the countFruits function, which will
-//     return an object whose key will be an element of the array, and
-//     its value will be the number of repetitions of this element in
-//     the array.
+  for (let i = 0; i < arguments.length; i++) {
+    const param = arguments[i];
+    const startIndex = param.indexOf(":") + 1; // взяти символ наступний після ':'
+    const endIndex = param.indexOf(".", startIndex); // може закінчуватись як на '.' так і на ':'
 
-// const fruits = ['kiwi', 'apple', 'kiwi', 'orange', 'kiwi', 'apple'];
+    const substring = param.substring(startIndex, endIndex).trim(); // обрізаємо пробіли
 
-// // solution via forEach-method:
-// const countFruits = (arrList) => {
-// 	const count = {};
-// 	arrList.forEach((fruit) => {
-// 		if (!count[fruit]) {
-// 			count[fruit] = 1;
-// 		} else {
-// 			count[fruit]++;
-// 		}
-// 	});
-// 	return count;
-// };
+    result.push(substring); // додаємо взятий підмасив до результату
+  }
 
-// // solution via reduce-method:
-/*Inside the reduce() method, the accumulator count is initialized
-as an empty object {}. For each fruit in the array, we check if the
-fruit key exists in the count object. If it does not exist (count[fruit]
-is falsy), we initialize it to 1. If it already exists, we increment its
-value by 1*/
-// const countFruits = (arrList) => {
-// 	return arrList.reduce((count, fruit) => {
-// 		count[fruit] = (count[fruit] || 0) + 1;
-// 		return count;
-// 	}, {});
-// };
+  return result;
+};
+console.log(parts1(param1, param2)); // ['cherries, oranges, apples, bananas', 'red, blue, yellow, black']
 
-// console.log(countFruits(fruits));
+// Other solution via 'arguments'
+const parts2 = function () {
+  console.log(arguments); // ['...the first ..., bananas.', '...the second ..., black.', callee: ƒ, Symbol(Symbol.iterator): ƒ]
+  console.log([...arguments]); // у виді масиву  ['This is the first... bananas.', 'This is the second... black.']
+  // aбо
+  console.log(Array.from(arguments)); // у виді масиву ['This is the first... bananas.', 'This is the second... black.']
+  Array.prototype.forEach.call(arguments, (a) => console.log(a)); // у виді 2х окремих елементів кожен на власному рядку
 
-// =====================Task 10===================================
-// UA: Маємо масив з дублюючими елементами. Напишіть функцію findRepeatedEl
-//     яка буде шукати перший елемент, який дублюється. Потім замініть цей
-//     елемент і всі його копії на символ '*'. Виведіть отриманий масив у консоль.
-// EN: We have an array with duplicate elements. Write a function findRepeatedEl
-//     that will search for the first element that is duplicated. Then replace
-//     this element and all copies of it with the '*' character. Output the
-//     resulting array to the console.
+  const res = [];
 
-// const duplicatedElArr = ['hp', 'sony', 'dell', 'hp', 'apple', 'hp', 'toshiba'];
+  // ітеруємо по елементам 'arguments'
+  for (let a of arguments) {
+    const tmp = a.split(": ")[1]; // масив елементів по роздільнику ': ' та берем вираз після ':'
+    res.push(tmp.split(".")[0]); // масив елементів по роздільнику '.' та берем вираз до '.' і додаєм до новостворюваного масиву
+  }
+  console.log(res); // ['cherries, oranges, apples, bananas', 'red, blue, yellow, black']
+};
 
-// // solution via for-loop and methods indexOf/lastIndexOf:
-// function findRepeatedEl(arr) {
-// 	for (let i = 0; i < arr.length; i++) {
-// 		// If the same element exists in different positions, return it
-// 		if (arr.indexOf(arr[i]) !== arr.lastIndexOf(arr[i])) {
-// 			return arr[i];
-// 		}
-// 	}
-// }
-// let repeatedEl = findRepeatedEl(duplicatedElArr);
-// console.log(repeatedEl); // hp
-// to iterate through the array and replace the repeated element with '*'
-// duplicatedElArr.forEach((item, index, array) => {
-// 	if (item === repeatedEl) {
-// 		array[index] = '*';
-// 	}
-// });
-// or
-// for (let i = 0; i < duplicatedElArr.length; i++) {
-// 	if (duplicatedElArr[i] === repeatedEl) {
-// 		duplicatedElArr[i] = '*';
-// 	}
-// }
+parts2(param1, param2);
 
-// console.log(duplicatedElArr); // ['*', 'sony', 'dell', '*', 'apple', '*', 'toshiba']
+// 😒============================== 17 ===================================
+/* Є масив fruits з елементами які повторяються. Потрібно дізнатись,
+   скільки разів кожний елемент зустрічається у цьому масиві.
+   Для цього створіть функцію countFruits яка буде повертати об'єкт
+   у якого ключем буде елемент масиву, а його значенням - число
+   повторень цього елементу в масиві.
+*/
+const fruits1 = ["kiwi", "apple", "kiwi", "orange", "kiwi", "apple"];
+const fruits2 = ["plum", "pear", "peach", "peach", "peach", "plum", "peach"];
 
-// Task 9. Optional Arguments
-// RU: Создайте функцию find(testString, test), которая должна возвращать позицию
-//     строки test в строке testString.
-//     Если второй параметр не задан, используйте test = testString.
-//     Используйте Function Definition Expression (FDE).
-//     Тестовые данные:
-//     testString = 'abc', test ='b', result = 1
-//     testString = 'abc', result = 0
-//     testString = 'abc', test = 'd', result = -1
-//     testString = 'abc', test='a', test2='b', result = 0
-// EN: Create a function find(testString, test), which should return the position
-//     of test string within testString.
-//     If the second parameter is omitted, use default value  test = testString.
-//     Use Function Definition Expression (FDE).
-//     Test Data:
-//     testString = 'abc', test ='b', result = 1
-//     testString = 'abc', result = 0
-//     testString = 'abc', test = 'd', result = -1
-//     testString = 'abc', test='a', test2='b', result = 0
+// Solution via forEach-method:
+const countFruits1 = (arrList) => {
+  const count = {}; // створюємо новий об'єкт для підрахунку
 
-// const find = function (testString, test = testString) {
-// 	return testString.indexOf(test);
-// };
+  // ітеруємо по кожному елементу масиву
+  arrList.forEach((fruit) => {
+    // якщо немає ще такого елемента/ключа в новому об'єкті count
+    if (!count[fruit]) {
+      count[fruit] = 1; // додаємо із присвоєнням йому значення 1
+    } else {
+      count[fruit]++; // якщо вже є такий елемент/ключ, значення збільшуєм на 1
+    }
+  });
 
-// // Test Data
-// const testString1 = 'abc',
-// 	test1 = 'b'; // Result: 1
-// const testString2 = 'abc'; // Result: 0
-// const testString3 = 'abc',
-// 	test3 = 'd'; // Result: -1
-// const testString4 = 'abc',
-// 	test4 = 'a',
-// 	test2 = 'b'; // Result: 0
+  return count; // повертаєм новий об'єкт із встановленими значеннями
+};
+console.log(countFruits1(fruits1)); // {kiwi: 3, apple: 2, orange: 1}
 
-// // Call the function
-// const result1 = find(testString1, test1);
-// const result2 = find(testString2);
-// const result3 = find(testString3, test3);
-// const result4 = find(testString4, test4, test2);
+// Solution via reduce-method:
+/* Усередині методу reduce() акумулятор count ініціалізується як порожній
+  об'єкт {}. Для кожного фрукта в масиві ми перевіряємо, чи існує ключ, що
+  відповідає цьому фрукту, в об'єкті count. Якщо його немає (значення
+  count[fruit] є хибним), ми встановлюємо його рівним 1. Якщо ж він уже існує,
+  ми збільшуємо його значення на 1.
+*/
+const countFruits2 = (arrList) => {
+  return arrList.reduce((count, fruit) => {
+    count[fruit] = (count[fruit] || 0) + 1;
+    return count;
+  }, {});
+};
 
-// console.log(result1); // Output: 1
-// console.log(result2); // Output: 0
-// console.log(result3); // Output: -1
-// console.log(result4); // Output: 0
+console.log(countFruits2(fruits2)); // {plum: 2, pear: 1, peach: 4}
 
-// Task 10. Function as an Object
-// RU: Создайте функцию str(), которая принимает один строчный параметр и
-//     выводит в консоль 'String is non empty', если параметр - непустая строка и
-//     'String is empty', если параметр – пустая строка.
-//     Создайте функцию str.isNonEmptyStr(), как свойство функции str. Эта функция должна
-//     принимать один параметр и возвращать true, если параметр непустая строка,
-//     иначе false. Используйте эту функцию для реализации условия в основной функции.
-//     Тестовые данные:
-//     str.isNonEmptyStr(), result = false
-//     str.isNonEmptyStr(''), result = false
-//     str.isNonEmptyStr('a'), result = true
-//     str.isNonEmptyStr(1), result = false
-//     str(), console.log('String is empty')
-//     str('a'), console.log('String is non empty')
-// EN: Create a function str(), which takes one string parameter and display in the console
-//     string 'String is non empty' if the paramer is not empty string, otherwise it
-//     should display 'String is empty'.
-//     Create a function str.isNonEmptyStr() as a property of function str. This function
-//     should take one parameter and return true, when the value of parameter is not empty
-//     string, otherwise it should return false. Use this function to implement if statement
-//     in the str() funtion.
-//     Test Data:
-//     str.isNonEmptyStr(), result = false
-//     str.isNonEmptyStr(''), result = false
-//     str.isNonEmptyStr('a'), result = true
-//     str.isNonEmptyStr(1), result = false
-//     str(), console.log('String is empty')
-//     str('a'), console.log('String is non empty')
+// 😒============================== 18 ===================================
+/* Маємо масив з дублюючими елементами. Напишіть функцію findRepeatedEl яка
+   буде шукати перший елемент, який дублюється. Потім замініть цей елемент
+   і всі його копії на символ '*'. Виведіть отриманий масив у консоль.
+*/
+const duplicatedElArr = [
+  "hp",
+  "sony",
+  "dell",
+  "hp",
+  "apple",
+  "hp",
+  "sony",
+  "toshiba",
+  "dell",
+];
 
-// function str(stringParam) {
-//   if (str.isNonEmptyStr(stringParam)) {
-//     console.log('String is non empty');
-//   } else {
-//     console.log('String is empty');
-//   }
-// }
+// Solution via for-loop and methods indexOf/lastIndexOf:
+function findRepeatedEl(arr) {
+  // ітеруємо по усіх елементах масиву починаючи з першого
+  for (let i = 0; i < arr.length; i++) {
+    // якщо один і той самий елемент існує і на інших позиціях, то повертаєм його
+    if (arr.indexOf(arr[i]) !== arr.lastIndexOf(arr[i])) {
+      return arr[i];
+    }
+  }
+}
+let repeatedEl = findRepeatedEl(duplicatedElArr); // визначаєм перший знайдений елемент що повторяється
+console.log(repeatedEl); // hp
 
-// str.isNonEmptyStr = function(value) {
-//   return (typeof value === 'string' && value !== '');
-// };
+// для заміни знайденого першого елементу який повторяється на '*' ітеруємо по масиву
+duplicatedElArr.forEach((item, index, array) => {
+  // якщо елемент дорівнює знайденому першому елементу що повторяється
+  if (item === repeatedEl) {
+    array[index] = "*"; // присвоюєм йому значення '*'
+  }
+});
+/* або можна зробити так:
+for (let i = 0; i < duplicatedElArr.length; i++) {
+  if (duplicatedElArr[i] === repeatedEl) {
+    duplicatedElArr[i] = "*";
+  }
+} */
 
-// // str.isNonEmptyStr = function(inputStr) {
-// //   return (typeof inputStr === 'string') && (inputStr.length > 0);
-// // };
+console.log(duplicatedElArr); // ['*', 'sony', 'dell', '*', 'apple', '*', 'sony', 'toshiba', 'dell']
 
-// // Test Data
-// console.log(str.isNonEmptyStr()); // Result: false
-// console.log(str.isNonEmptyStr('')); // Result: false
-// console.log(str.isNonEmptyStr('a')); // Result: true
-// console.log(str.isNonEmptyStr(1)); // Result: false
+// 😒============================== 19 ===================================
+/* Створіть функцію find(testString, test), яка має повертати позицію підрядка
+   test у рядку testString. Якщо другий параметр пропущено, використовуйте
+   значення за замовчуванням test = testString. Для рішення використайте
+   функційний вираз (Function Definition Expression — FDE). Зауважте, ще треба
+   перевірити чи аргументи є рядками а не іншим типом. Тестові дані:
+    testString = 'abc', test = 'b', результат = 1
+    testString = 'abc', результат = 0
+    testString = 'abc', test = 'd', результат = -1
+    testString = 'abc', test = 'a', результат = 0
+    testString = 123, test = '2', результат = "First argument must be a string"
+*/
+// Solution via .indexOf():
+// Function Definition Expression (FDE) - тобто функція, писвоєна змінній
+const find1 = function (testString, test = testString) {
+  // Переконаймося, що обидва параметри — рядки
+  if (typeof testString !== "string") {
+    throw new TypeError("First argument must be a string");
+  }
+  if (typeof test !== "string") {
+    throw new TypeError("Second argument must be a string");
+  }
+  // Використовуємо indexOf для пошуку позиції підрядка
+  return testString.indexOf(test);
+};
+console.log(find1("abc", "b")); // 1
+console.log(find1("abc")); // 0  (бо test = testString, тобто 'abc' у 'abc' → позиція 0)
+// Приклад некоректного виклику
+try {
+  console.log(find1(123, "2")); // Викине помилку
+} catch (e) {
+  console.error(e.message); // "First argument must be a string"
+}
 
-// str(); // Output: String is empty
-// str('a'); // Output: String is non empty
+// Solution via for-loop and .slice():
+const find2 = function (testString, test = testString) {
+  if (typeof testString !== "string" || typeof test !== "string") {
+    throw new TypeError("Arguments must be strings");
+  }
 
-// Task 11. Function as a Parameter
-// RU: Создайте функцию toConsole с одним параметром. Функция должна выводить
-//     значение параметра в консоль.
-//     Создайте функцию toAlert с одним параметром. Функция должна выводить значение
-//     параметра используя alert().
-//     Создайте функцию splitToWords с двумя параметрами: msg и callback.
-//     Функция должна разделять строку на слова и использовать колбек для отображения слов.
-//     Если второй параметр не задан, функция должна возвращать массив слов.
-// EN: Create a function toConsole with one parameter. The function should display
-//     the value of the parameter in the console.
-//     Create a function toAlert with one parameter. The function should display
-//     the value of the parameter using alert.
-//     Create a function splitToWords, which takes two parameters: msg и callback.
-//     The function should split the value of parameter msg by the words and use callback
-//     to display these words.
-//     If the second parameter is omitted, the function should return array of words.
-//     Test Data:
-//     splitToWords("My very long text msg", toConsole);
-//     result:
-//     My
-//     very
-//     long
-//     text
-//     msg
-//     splitToWords("My very long text msg", toAlert);
-//     result = alert(My), ….
-//     console.log( splitToWords("My very long text msg") );
-//     result = ['My', 'very', 'long', 'text', 'msg']
+  for (let i = 0; i <= testString.length - test.length; i++) {
+    /* умова i <= testString.length - test.length: Це гарантує, що ми
+     не вийдемо за межі рядка. Наприклад, якщо testString = "abc" і
+     test = "bc", то: testString.length = 3 test.length = 2 може бути
+     максимум 1 (бо 3-2= 1), і тоді slice(1, 3) дає "bc".*/
+    if (testString.slice(i, i + test.length) === test) {
+      /* Де i — індекс, з якого ми починаємо перевірку.
+        testString.slice(i, i + test.length) — вирізає підрядок довжиною
+        test.length, починаючи з позиції i. Якщо цей підрядок збігається
+        з test, ми повертаємо індекс i. */
+      return i;
+    }
+  }
+  return -1;
+};
+console.log(find2("abc", "d")); // -1
+console.log(find2("abc", "a")); // 0
 
-// function toConsole(parameter) {
-// 	console.log(parameter);
-// }
+// Solution via .includes() and .indexOf():
+const find3 = function (testString, test = testString) {
+  if (typeof testString !== "string" || typeof test !== "string") {
+    throw new TypeError("Arguments must be strings");
+  }
 
-// function toAlert(parameter) {
-// 	alert(parameter);
-// }
+  if (!testString.includes(test)) {
+    return -1;
+  }
+  return testString.indexOf(test);
+};
+console.log(find3("manifest", "p")); // -1
+console.log(find3("manifest", "f")); // 4
+try {
+  console.log(find3("manifest", 2)); // Викине помилку
+} catch (e) {
+  console.error(e.message); // "Arguments must be strings"
+}
 
-// function splitToWords(msg, callback = null) {
-// 	const words = msg.split(' ');
+// 😒============================== 20 ===================================
+/* Створіть функцію str(), яка приймає один параметр рядкового типу і виводить
+   у консоль 'String is non empty', якщо параметр - непустий рядок і 'String
+   is empty', якщо параметр - пустий рядок.
+   Потім створіть функцію str.isNonEmptyStr() як властивість функції str. Ця
+   функція повинна приймати один параметр та повертати true, якщо параметр
+   непустий рядок, інакше false. Використайте цю функцію в операторі if основної
+   функції str().
+*/
+// Solution vis Function Definition Expression (FDE):
+const str = function (string) {
+  // Використовуємо допоміжну функцію як властивість
+  if (str.isNonEmptyStr(string)) {
+    console.log("String is non empty");
+  } else {
+    console.log("String is empty");
+  }
+};
 
-// 	if (callback) {
-// 		words.forEach(callback);
-// 	} else {
-// 		return words;
-// 	}
+// Додаємо метод як властивість функції str
+str.isNonEmptyStr = function (value) {
+  return typeof value === "string" && value.length > 0; // перевіряємо: довжину
+};
+/* або для метода можна і так:
+   str.isNonEmptyStr = function(value) {
+    return (typeof value === 'string' && value !== ''); // перевіряємо: рядок не порожній
+   };
+*/
+str("Hello"); // String is non empty бо довжина рядка дорівнює 5
+str(123); // String is empty бо 123 - це число
+str(""); // String is empty бо довжина рядка дорівнює 0
+str(" "); // String is non empty бо аргумент " " — це рядок, який містить один пробіл довжина рядка дорівнює 1
+/* Технічно " " не є порожнім рядком, але з точки зору користувача він може
+   виглядати як "нічого". Якщо потрібно, щоб рядок із пробілами теж рахувався
+   як порожній, треба додати метод .trim() як от:
+   ... return typeof value === "string" && value.trim().length > 0;
+   або
+   ... return (typeof value === 'string' && value.trim() !== '');
+*/
 
-// 	// alternative
-// 	// if (callback) {
-// 	// 	words.forEach((w) => callback(w));
-// 	// } else {
-// 	// 	return words;
-// 	// }
-// }
+// 😒============================== 21 ===================================
+/* Створіть функцію toConsole з одним параметром. Функція повинна виводити
+   значення параметра в консолі.
+   Створіть функцію toAlert з одним параметром. Функція повинна виводити
+   значення параметра за допомогою alert.
+   Створіть функцію splitToWords, яка приймає два параметри: msg та callback.
+   Функція повинна розділити значення параметра msg на слова та використовувати
+   callback для відображення цих слів. Якщо другий параметр пропущено, функція
+   повинна повернути масив слів.
+*/
+// Solution via function definitions:
+/* Це класичний приклад використання callback‑ів для гнучкої обробки даних.
+   Ці toConsole і toAlert — прості функції для різних способів виводу. А
+   splitToWords приймає рядок і callback. Якщо callback є — викликає його для
+   кожного слова. Якщо немає — повертає масив. Отже, рішенням буде:   
+*/
+// Функція, яка виводить значення в консоль
+function toConsole1(value) {
+  console.log(value);
+}
 
-// splitToWords('My very long text msg', toConsole);
-// splitToWords('My very long text msg', toAlert);
-// console.log(splitToWords('My very long text msg'));
+// Функція, яка показує значення через alert
+function toAlert1(value) {
+  alert(value);
+}
 
-// ============================Task 07================================================
-// UA: Залишкові параметри: збір Arguments. В нас є функція sumAll яка збирає невизначену
-//     кількість аргументів у масив та підсумовує їх. Потрібно оптимізувати рішення з
-//     використанням синтаксису ES6.
-// EN: Rest Parameters: Collect Arguments. We have a function sumAll that collects an
-//     indefinite number of arguments into an array and sums them. We need to optimize
-//     the solution using ES6 syntax.
+// Основна функція splitToWords
+function splitToWords1(msg, callback) {
+  // Розбиваємо рядок на масив слів
+  const words = msg.split(" ");
 
-// function sumAll() {
-//   let total = 0;
-//   for (let i = 0; i < arguments.length; i++) {
-//     total += arguments[i];
-//   }
-//   return total;
-// }
-// sumAll(1, 2, 3, 4); // Output: 10
+  // Якщо передано callback → викликаємо його для кожного слова
+  if (typeof callback === "function") {
+    for (let word of words) {
+      callback(word);
+    }
+  } else {
+    // Якщо callback не передано → повертаємо масив слів
+    return words;
+  }
+}
+/* Можна функцію splitToWords зробити і так:
+   function splitToWords(msg, callback = null) {
+   	const words = msg.split(' ');
+   	if (callback) {
+   		words.forEach(callback);
+   	} else {
+   		return words;
+   	}
+   }
+*/
 
-// solution via rest parameters and array method reduce
-/*We can use for better redability and ES6 syntax for..of loop like
-function sumAll(...numbers) {
+splitToWords1("My very long text msg", toConsole1);
+// My
+// very
+// long
+// text
+// msg
+// splitToWords1("My very long text msg", toAlert1); // Показує alert для кожного слова
+console.log(splitToWords1("My very long text msg")); // ['My', 'very', 'long', 'text', 'msg']
+
+// Solution via arrow function:
+/* Стрілкові функції роблять код більш компактним і сучасним. Логіка залишилася
+   та сама: якщо є callback → викликаємо його для кожного слова, якщо немає →
+   повертаємо масив.
+*/
+// Стрілкова функція для виводу в консоль
+const toConsole2 = (value) => console.log(value);
+
+// Стрілкова функція для виводу через alert
+const toAlert2 = (value) => alert(value);
+
+// Основна функція splitToWords
+const splitToWords2 = (msg, callback) => {
+  const words = msg.split(" ");
+  return typeof callback === "function"
+    ? words.forEach((word) => callback(word))
+    : words;
+};
+splitToWords2("I ride the horse", toConsole2);
+// I
+// ride
+// the
+// horse
+// splitToWords2("I ride the horse", toAlert2); // Показує alert для кожного слова
+console.log(splitToWords2("I ride the horse")); // ['I', 'ride', 'the', 'horse']
+
+// 😒============================== 22 ===================================
+/* Створіть функцію moveZeros, яка приймає масив як аргумент і переміщує
+   yсі нулі в його кінець. Так, якщо вхідні дані: [0, 1, 0, 4, 12]; то на
+   виході отримаємо такий результат: [1, 4, 12, 0, 0];
+*/
+// Solution via for-loop and while-loop:
+/* Ітеруємо по масиву і спочатку робимо запис в результуючий масив непорожні
+   елементи, а потім доповнюємо його нулями, ось так:
+*/
+function moveZeros1(arr) {
+  let result = []; // створюємо результуючий масив
+
+  // додаємо всі ненульові елементи
+  for (let num of arr) {
+    if (num !== 0) {
+      result.push(num);
+    }
+  }
+
+  // додаємо стільки нулів, скільки було в масиві
+  while (result.length < arr.length) {
+    result.push(0);
+  }
+
+  return result;
+}
+console.log(moveZeros1([0, 1, 0, 4, 12])); // [1, 4, 12, 0, 0]
+
+// Solution via .filter() and .concat():
+/* Такий варіант рішення передбачає також створення нового масиву, який
+   формується через фільтрацію ненульових елементів до яких додають
+   нульові. Ось так:
+*/
+function moveZeros2(arr) {
+  const nonZeros = arr.filter((x) => x !== 0);
+  const zeros = arr.filter((x) => x === 0);
+  return nonZeros.concat(zeros);
+}
+console.log(moveZeros2([8, 17, 0, 22, 42, 0, 2, 0])); // [8, 17, 22, 42, 2, 0, 0, 0]
+
+// Solution via in-place arrey change:
+// тут змінюємо масив на місці без необхідності створювати новий масив
+function moveZeros3(arr) {
+  // Створюємо змінну, яка показує позицію для вставки ненульових елементів
+  let insertPos = 0;
+
+  // Проходимо по всіх елементах масиву
+  for (let i = 0; i < arr.length; i++) {
+    // Якщо елемент не дорівнює нулю
+    if (arr[i] !== 0) {
+      arr[insertPos] = arr[i]; // Записуємо його на позицію insertPos
+      insertPos++; // Збільшуємо insertPos, щоб наступний ненульовий елемент вставити далі
+    }
+  }
+
+  // Після проходу всі ненульові елементи вже на початку масиву
+  // Тепер заповнюємо решту позицій нулями
+  while (insertPos < arr.length) {
+    arr[insertPos] = 0; // вставляємо нуль
+    insertPos++; // рухаємося до наступної позиції
+  }
+
+  // Повертаємо вже змінений масив
+  return arr;
+}
+console.log(moveZeros3([24, 0, 14, 0, 11, 0, 42, 0, 56])); // [24, 14, 11, 42, 56, 0, 0, 0, 0]
+
+// Solution via .reduce():
+function moveZeros4(arr) {
+  const { nonZeros, zeros } = arr.reduce(
+    (acc, curr) => {
+      if (curr === 0) {
+        // Якщо елемент дорівнює нулю → додаємо його в кінець масиву нулів
+        acc.zeros.push(curr);
+      } else {
+        // Якщо елемент ненульовий → додаємо його в масив результатів
+        acc.nonZeros.push(curr);
+      }
+      return acc;
+    },
+    { nonZeros: [], zeros: [] }, // Початкове значення акумулятора
+  );
+  // aле щоб отримати фінальний масив, треба об’єднати дві частини:
+  return [...nonZeros, ...zeros]; // об’єднуємо ненулі та нулі
+}
+console.log(moveZeros4([0, 44, 18, 42, 0])); // [44, 18, 42, 0, 0]
+
+// ось найкращий варіант через .reduce():
+function moveZeros5(arr) {
+  return arr
+    .reduce((acc, curr) => (curr === 0 ? [...acc, curr] : [curr, ...acc]), [])
+    .reverse();
+}
+console.log(moveZeros5([1, 0, 0, 2, 0, 0, 3, 0, 0])); // [1, 2, 3, 0, 0, 0, 0, 0, 0]
+
+// 😒============================== 23 ===================================
+/* Залишкові параметри: збір Arguments. В нас є функція sumAll яка збирає
+   невизначену кількість аргументів у масив та підсумовує їх. Потрібно
+   оптимізувати рішення з використанням синтаксису ES6.
+*/
+function sumAll1() {
   let total = 0;
-  for (let num of numbers) {
-    total += num; // Add each number to the total
+  for (let i = 0; i < arguments.length; i++) {
+    total += arguments[i];
   }
   return total;
-} but let's take rest parameters and reduce method which
- are more efficient and concise */
-function sumAll(...numbers) {
+}
+sumAll1(1, 2, 3, 4); // 10
+
+// Solution via rest parameters and array method reduce:
+/* Для кращої читабельності ми можемо використовувати цикл for..of та
+   rest-параметри із синтаксису ES6, ось так:
+    function sumAll(...numbers) {
+      let total = 0;
+      for (let num of numbers) {
+        total += num; // додати кожне число до змінної total
+      }
+      return total;
+    }
+  але краще взяти rest-параметри та метод reduce, які є ефективнішими й
+  більш лаконічнішими, ось так:
+*/
+function sumAll2(...numbers) {
   return numbers.reduce((total, num) => total + num, 0);
 }
-console.log(sumAll(1, 2, 3, 4, 5)); // Output: 15
-/*If you want to add a default argument so that the function works even if no 
-arguments are passed like:
-function sumAll(...numbers) {
-  return numbers.length === 0 ? 0 : numbers.reduce((total, num) => total + num, 0);
+console.log(sumAll2(1, 2, 3, 4, 5)); // 15
+
+/* А можна додати аргумент за замовчуванням, щоб функція працювала навіть
+   тоді, коли аргументи не передаються, ось так:
+*/
+function sumAll3(...numbers) {
+  return numbers.length === 0
+    ? 0
+    : numbers.reduce((total, num) => total + num, 0);
 }
-console.log(sumAll()); // Output: 0
-console.log(sumAll(10, 20, 30)); // Output: 60*/
-// ===================================================================================
+console.log(sumAll3()); // 0
+console.log(sumAll3(10, 20, 30)); // 60
 
-// Task 12. Function as a Result
-// RU: Создайте функцию copyright, которая должна возвращать другую функцию с
-//     одним параметром. Возращаемая функция должна прибавлять знак © ('\u00A9')
-//     вначале своего параметра и возвращать результат. Объявите этот знак в функции copyright.
-//     Тестовые данные:
-//     console.log( copyright()('EPAM') ); result = © EPAM.
-// EN: Create a function copyright, which should return another function with one parameter.
-//     This returned function should prepend sign © ('\u00A9') to its parameter and
-//     return the result. Declare the sign © ('\u00A9') inside copyright function.
-//     Test Data:
-//     console.log( copyright()('EPAM') ); result = © EPAM.
+// 😒============================== 24 ===================================
+/* Function as a Result: Створіть функцію copyright, яка має повертати іншу
+   функцію з одним параметром. Ця повернута функція повинна додавати символ
+   © ('\u00A9') перед своїм параметром і повертати результат. Оголосіть
+   символ © ('\u00A9') всередині функції `copyright`.
+   Тестові дані: copyright()('EPAM') ); результат —> © EPAM
+   А як буде виглядати рішення коли символ копірайту буде передаватись як
+   аргумент?
+*/
+// Solution:
+function copyright() {
+  const copysign = "\u00A9"; // задали в змінній символ ©
 
-// const copyright = () => {
-// 	const copysign = '\u00A9';
-// 	return (word) => `${copysign} ${word}`;
-// };
+  return function (word) {
+    return `${copysign} ${word}`;
+  };
+}
+console.log(copyright()("EPAM")); // © EPAM
 
-// // function copyright() {
-// //   const copysign = "\u00A9";
-// //   return function (word) {
-// //     return `${copysign} ${word}`;
-// //   };
-// // }
+// якщо символ передається як аргумент, то функція виглядає так:
+const copyright2 = (copysign) => {
+  return (word) => `${copysign} ${word}`;
+};
+console.log(copyright2("\u00A9")("EPAM"));
+console.log(copyright2("!")("EPAM"));
 
-// console.log(copyright()('EPAM'));
+// 😒============================== 25 ===================================
+/* Тут покажемо дію функції як метод об’єкта. Отже:
+   1. Cтворіть літерал об’єкта employee з наступними властивостями:
+   name: 'Modest', work – функція, яка виводить у консоль
+   повідомлення "I am Modest. I am working..."
+   2. Покажіть як викликати метод work цього об’єкту.
+   3. Покажіть як викликати метод work цього об’єкту, але з контекстом іншого
+     об’єкта person, який має властивість name: 'Boris'. Попередньо створіть
+     об’єкт person.
+*/
+// Solution:
+const employee = {
+  name: "Modest",
+  work: function () {
+    console.log(`I am ${this.name}. I am working...`);
+  },
+};
+// виклик методу work об’єкта employee
+employee.work(); // Output: "I am Modest. I am working..."
 
-// Task 13. Function as a Result
-// RU: Задание аналогично предыдущему, но в этот раз функция copyright получает знак
-//     как свой параметр.
-// EN: This task is similar to the previous one, but in this case the function copyright takes
-//     one parameter - sign (© ('\u00A9')).
-
-// const copyright = () => {
-//   const copysign = "\u00A9";
-//   return word => `${copysign} ${word}`;
-// };
-
-// function copyright() {
-//   const copysign = "\u00A9";
-//   return function (word) {
-//     return `${copysign} ${word}`;
-//   };
-// }
-// console.log( copyright()('EPAM') );
-
-// const copyright = (copysign) => {
-// //   const copysign = "\u00A9";
-//   return word => `${copysign} ${word}`;
-// };
-
-// console.log( copyright("\u00A9")('EPAM') );
-// console.log( copyright("!")('EPAM') );
-
-// Task 14. Function as a Method
-// RU: Создайте литерал объекта employee со следующими свойствами:
-//     name: 'Ann',
-//     work – функция, которая выводит в консоль сообщение "I am Ann. I am working..."
-//     Тестовые данные
-//     employee.work()  результат в консоле "I am Ann. I am working..."
-// EN: Create an object literal employee with the following properties:
-//     name: 'Ann',
-//     work – function, which displays in the console the following string
-//     "I am Ann. I am working..."
-//     Test Data:
-//     employee.work()  result in the console "I am Ann. I am working..."
-
-// const employee = {
-// 	name: 'Ann',
-// 	work: function () {
-// 		console.log(`I am ${this.name}. I am working...`);
-// 	},
-// };
-
-// employee.work(); // Output: "I am Ann. I am working..."
-
-// Task 15. Borrow Method
-// RU: Создайте литерал объекта person со свойством name.
-//     Вызовите метод work объекта employee из предыдущего задания.
-// EN: Create an object literal person with property name.
-//     Call the method work of the object employee from the previous task.
-
-// const person = {
-//   name: 'Boris',
-// };
-
-// змінюємо прототипний ланцюг
-// Object.setPrototypeOf(person, employee);
-
+const person = {
+  name: "Boris",
+};
+// змінюємо прототипний ланцюг:
+Object.setPrototypeOf(person, employee);
+person.work(); // Output: "I am Boris. I am working..."
 // via method call/apply
-// employee.work.call(person);
+employee.work.call(person); // Output: "I am Boris. I am working..."
+
+// 😒============================== 26 ===================================
+/* Напишіть функцію findMin, яка приймає масив цілих чисел і повертає
+   мінімальне число.
+*/
+// Solution via Math.min() and spread operator:
+/* Функція Math.min() приймає список аргументів, а не масив. Тому потрібно
+спочатку конвертувати в список, а для цього використовуємо spread operator (...)
+для розпакування масиву в список аргументів. */
+function findMin1(arr) {
+  return Math.min(...arr);
+  // або так: return arr.length === 0 ? undefined : Math.min(...arr);
+}
+console.log(findMin1([3, 5, 1, 8, -2, 7])); // -2
+/* Такий підхід хоч і короткий, але може викликати проблеми з дуже великими 
+масивами через розгортку. */
+
+// Solution via for-loop:
+function findMin2(arr) {
+  if (arr.length === 0) return undefined; // або null, або throw — залежить від вимог
+  /* або можна так:
+       if (!Array.isArray(arr) || arr.length === 0) return undefined;
+       Деякі API зазвичай повертають `null` або генерують помилку, якщо вхідні дані
+       відсутні. Оберіть варіант, що відповідає цільовій платформі або вимогам тестів:
+       - Повертати `undefined` — типовий підхід для позначення відсутності результату.
+       - Повертати `null` — явне позначення відсутності значення.
+       - Генерувати помилку — якщо відсутність вхідних даних вважається неприпустимою.
+  */
+  let min = arr[0]; // ініціалізуємо мінімальне значення першим елементом масиву
+
+  // ітеруємо по масиву, починаючи з другого елемента
+  for (let i = 1; i < arr.length; i++) {
+    // якщо поточний елемент менший за мінімальне значення
+    if (arr[i] < min) {
+      min = arr[i]; // оновлюємо мінімальне значення
+    }
+  }
+
+  return min; // повертаємо знайдене мінімальне значення
+}
+console.log(findMin2([55, 4, 20, 11, 15, 24, 74])); // 4
+console.log(findMin2([])); // undefined
+
+// Solution via .reduce():
+function findMin3(arr) {
+  if (arr.length === 0) return undefined;
+  return arr.reduce((min, current) => (current < min ? current : min), arr[0]);
+}
+console.log(findMin3([-27, -32, -42, -5, -8, -12])); // -42
+
+// Solution via .sort():
+function findMin4(arr) {
+  if (arr.length === 0) return undefined;
+  return arr.slice().sort((a, b) => a - b)[0]; // сортуємо копію масиву та беремо перший елемент
+}
+console.log(findMin4([30, 50, 10, 20, 60])); // 10
+
+// 😒============================== 27 ===================================
+/* Напишіть функцію lens, яка приймає масив рядків і повертає масив цілих
+   чисел, де кожен елемент — це довжина рядка, що відповідає тому самому
+   індексу у вхідному масиві.  Приклади:
+      lens(['How', 'is', 'it', 'you'])  ->  [3, 2, 2, 3]
+      lens(['first', 'second', 'third', '4'])  ->  [5, 6, 5, 1]
+*/
+// Solution via .map() and string conversion:
+function lens(strs) {
+  if (!Array.isArray(strs)) return []; // перевірка на масив, якщо не масив — повертаємо порожній масив
+  return strs.map((str) => String(str).length); // перетворюємо кожен елемент у рядок і беремо його довжину
+}
+console.log(lens(["How", "is", "it", "you"])); // [3, 2, 2, 3]
+console.log(lens(["first", "second", "third", "4"])); // [5, 6, 5, 1]
+
+// Solution via .map() with type checking:
+function lensTypeSafe(arr) {
+  if (!Array.isArray(arr)) return []; // перевірка на масив, якщо не масив — повертаємо порожній масив
+
+  // ітеруємо по масиву та перевіряємо тип кожного елемента
+  return arr.map((str) => (typeof str === "string" ? str.length : undefined));
+}
+console.log(lensTypeSafe(["It", "is", "a", "test"])); // [2, 2, 1, 4]
+console.log(lensTypeSafe([1, 2, 3, 4])); // [undefined, undefined, undefined, undefined]
+
+// Solution via for-loop and .push():
+function lensForLoop(arr) {
+  if (!Array.isArray(arr)) return []; // перевірка на масив, якщо не масив — повертаємо порожній масив
+
+  const result = []; // створюємо порожній масив для збереження довжин рядків
+  // ітеруємо по кожному елементу вхідного масиву
+  for (let i = 0; i < arr.length; i++) {
+    if (typeof arr[i] === "string") result.push(arr[i].length);
+  }
+
+  return result; // повертаємо масив довжин рядків
+}
+console.log(lensForLoop(["Hello", "Word!"])); // [5, 5]
+console.log(lensForLoop([])); // []
+
+// 😒============================== 28 ===================================
+/* Напишіть функцію capitalize, яка приймає рядок з малих літер, робить
+   першу літеру кожного слова великою та виводить результат.
+*/
+function capitalize(str) {
+  let words = str.split(" "); // розбиваємо рядок на масив слів
+
+  // ітеруємо по кожному слову та робимо першу літеру великою
+  for (let i = 0; i < words.length; i++) {
+    words[i] = words[i].charAt(0).toUpperCase() + words[i].slice(1);
+  }
+
+  return words.join(" "); // об'єднуємо масив слів назад у рядок
+}
+console.log(capitalize("this is a test sentence")); // "This Is A Test Sentence"
+
+// 😒============================== 29 ===================================
+/* Напишіть функцію removeAt, яка приймає рядок s та ціле число "i" та
+   повертає рядок без символу, що знаходиться за індексом, відповідним цьому
+   числу.
+*/
+// Solution via .slice() method:
+function removeAt1(s, i) {
+  // якщо індекс поза межами рядка — повертаємо оригінал
+  if (i < 0 || i >= s.length) {
+    return s;
+  }
+  // беремо частину до індексу + частину після індексу
+  return s.slice(0, i) + s.slice(i + 1);
+}
+console.log(removeAt1("The best thing", 8)); // "The bestthing"
+
+// Solution via .substring() method:
+function removeAt2(s, i) {
+  if (i < 0 || i >= s.length) {
+    return s;
+  }
+  return s.substring(0, i) + s.substring(i + 1);
+}
+console.log(removeAt2("Bob", 1)); // "Bb"
+
+/* Різниця між .slice() і .substring():
+   .slice(start, end) приймає від’ємні індекси (рахує від кінця).
+   .substring(start, end) завжди трактує від’ємні індекси як 0 і автоматично
+    міняє місцями start та end, якщо start > end.  */
+
+// 😒============================== ?? ===================================
+/* Напишіть функцію mulWord, яка приймає рядок s та ціле число n і 
+   повертає цей рядок n разів, розділяючи їх пробілами.
+*/
+// Solution via .repeat() method:
+function mulWord1(s, n) {
+  if (n <= 0) {
+    return "";
+  }
+  // повторюємо слово + пробіл n разів
+  let repeated = (s + " ").repeat(n);
+  // прибираємо останній пробіл
+  return repeated.trim();
+}
+console.log(mulWord1("Touareg", 3)); // "Touareg Touareg Touareg"
+
+// Solution via for-loop:
+function mulWord2(s, n) {
+  if (n <= 0) {
+    return "";
+  }
+
+  let result = "";
+  for (let i = 0; i < n; i++) {
+    result += s + " ";
+  }
+  return result.trim(); // прибираємо останній пробіл
+}
+console.log(mulWord2("Morpheus", 4)); // "Morpheus Morpheus Morpheus Morpheus"
+
+// Solution via Array.from() and .join():
+function mulWord3(s, n) {
+  if (n <= 0) {
+    return "";
+  }
+  return Array.from({ length: n }, () => s).join(" ");
+}
+console.log(mulWord3("Hello", 2)); // "Hello Hello"
+
+// Solution via Array.fill() and .join():
+function mulWord4(s, n) {
+  if (n <= 0) {
+    return "";
+  }
+  // створюємо масив із n елементів, кожен = s
+  let words = Array(n).fill(s);
+  // з'єднуємо пробілом
+  return words.join(" ");
+}
+console.log(mulWord4("six", 5)); // "six six six six six"
+
+// 😒============================== ?? ===================================
+/* Напишіть функцію isPrime, яка приймає ціле число num і повертає true,
+   якщо num — просте число, в іншому разі — false.
+*/
+// Solution via iterative approach1:
+/* Просте число — це таке число, яке має лише два дільники: 1 i саме себе.
+   І все. Якщо знайдеться будь‑який інший дільник, то число вже не просте.
+   Бо будь‑яке складене число можна розкласти на добуток простих.
+   Приклади:
+   2 → просте (ділиться тільки на 1 і 2).
+   3 → просте (тільки на 1 і 3).
+   4 → не просте (бо ділиться на 2).
+   5 → просте (тільки на 1 і 5).
+   9 → не просте (бо ділиться на 3).
+   Отже, щоб перевірити, чи є число простим, достатньо перевірити, чи ділиться
+   воно на будь-яке число від 2 до num - 1. Якщо знайдено хоча б один дільник
+   то число не просте. Якщо жодного не знайдено → просте. 
+   Логіка рішення може бути такою:
+   1. Якщо num <= 1 → не просте.
+   2. Якщо num === 2 → просте.
+   3. Перевіряємо всі можливі дільники від 2 до num - 1.
+   4. Якщо знайдено хоча б один дільник → число не просте.
+   5. Якщо жодного не знайдено → просте.
+   Такий варіант має складність O(n).
+*/
+function isPrime1(num) {
+  if (num <= 1) return false; // 0 і 1 не прості
+  if (num === 2) return true; // 2 — просте
+
+  // перевіряємо всі числа від 2 до num-1
+  for (let i = 2; i < num; i++) {
+    if (num % i === 0) {
+      return false; // знайшли дільник → не просте
+    }
+  }
+
+  return true; // жодного дільника → просте
+}
+console.log(isPrime1(7)); // true
+console.log(isPrime1(10)); // false
+
+// Solution via перевірку лише до квадратного кореня числа:
+// Логіка: Якщо число не просте, то воно має дільник, який не перевищує квадратного кореня з цього числа.
+function isPrime2(num) {
+  if (num <= 1) return false; // 0 і 1 не прості
+  if (num === 2) return true; // 2 — просте
+  if (num % 2 === 0) return false; // парні > 2 не прості
+
+  // перевіряємо лише непарні дільники до √num
+  for (let i = 3; i <= Math.sqrt(num); i += 2) {
+    if (num % i === 0) return false;
+  }
+
+  return true;
+}
+console.log(isPrime2(17)); // true
+console.log(isPrime2(15)); // false
+
+// 😒============================== ?? ===================================
+/* Напишіть функцію alternate, яка приймає два масиви цілих чисел і повертає
+   масив, що є результатом їхнього чергування. Приклад:
+   `alternate([1, 2, 3], [4, 5, 6])` -> `[1, 4, 2, 5, 3, 6]`
+   Вважайте, що масиви мають однакову довжину.
+*/
+// Solution via for-loop:
+/* Ми маємо два масиви однакової довжини. Потрібно пройти їх паралельно й по
+   черзі додавати елементи з першого та другого масиву. */
+function alternate1(a1, a2) {
+  let result = []; // створюємо порожній масив для результату
+
+  // проходимо по індексах
+  for (let i = 0; i < a1.length; i++) {
+    result.push(a1[i]); // додаємо елемент з першого масиву
+    result.push(a2[i]); // додаємо елемент з другого масиву
+  }
+
+  return result;
+}
+console.log(alternate1([1, 2, 3], [4, 5, 6])); // [1, 4, 2, 5, 3, 6]
+
+// Solution via .flatMap():
+/* flatMap дозволяє створити новий масив, де кожен елемент з a1
+   розгортається у два елементи: сам елемент і відповідний елемент
+   з a2. Для кожного індексу "i" ми повертаємо масив [val, a2[index]]
+*/
+function alternate2(a1, a2) {
+  return a1.flatMap((value, index) => [value, a2[index]]);
+}
+console.log(alternate2([1, 3, 5], [2, 4, 6])); // [1, 2, 3, 4, 5, 6]
+
+// Solution via .reduce():
+/* Метод проходить по масиву a1, використовуючи acc як акумулятор і
+   на кожному кроці додає елемент з a1 та відповідний з a2 при цьому
+   початкове значення акумулятора — порожній масив [].
+*/
+function alternate3(a1, a2) {
+  return a1.reduce((acc, val, i) => {
+    acc.push(val); // додаємо елемент з першого масиву
+    acc.push(a2[i]); // додаємо відповідний елемент з другого масиву
+    return acc; // повертаємо акумулятор для наступної ітерації
+  }, []);
+}
+console.log(alternate3([4, 6], [5, 7])); // [4, 5, 6, 7]
+
+// 😒============================== ?? ===================================
+/* Напишіть функцію з назвою `rotate`, яка приймає масив цілих чисел і
+   повертає масив, зсунутий праворуч.  Приклади:
+    rotate([1, 2, 3])  ->  [3, 1, 2]
+    rotate([3, 1, 2])  ->  [2, 3, 1]
+*/
+// Solution via destructuring and spread operator:
+/* Ідея така:
+   1. Перевірити чи масив не порожній. Якщо так, повернути порожній масив.
+   2. Взяти останній елемент масиву.
+   3. Поставити його на початок.
+   4. Додати решту елементів після нього.
+*/
+function rotate1(arr) {
+  if (arr.length === 0) return []; // якщо масив порожній, повертаємо порожній масив
+
+  const last = arr[arr.length - 1]; // беремо останній елемент
+
+  // берем решта елементів без останнього
+  const rest = arr.slice(0, arr.length - 1);
+
+  return [last, ...rest]; // формуємо новий масив
+}
+console.log(rotate1([1, 2, 3])); // [3, 1, 2]
+
+// Solution via .at() and .slice():
+function rotate2(arr) {
+  return arr.length ? [arr.at(-1), ...arr.slice(0, -1)] : [];
+  // або так: return arr.length ? [arr[arr.length - 1], ...arr.slice(0, -1)] : [];
+}
+console.log(rotate2([2, 1, 2, 3])); // [3, 2, 1, 2]
+
+// Solution via .slice() and .concat():
+function rotate3(arr) {
+  if (arr.length === 0) return arr; // якщо масив порожній, повертаємо його
+
+  // Не змінюємо оригінальний масив (створюється новий).
+  return arr.slice(-1).concat(arr.slice(0, -1)); // беремо останній елемент і додаємо до нього решта елементів
+}
+console.log(rotate3([12, 13, 14])); // [14, 12, 13]
+
+// Solution via .pop() and .unshift():
+/* Цей підхід змінює оригінальний масив - змінює масив прямо на місці (in-place). */
+function rotate4(arr) {
+  if (arr.length === 0) return arr; // якщо масив порожній, повертаємо його
+
+  let lastElement = arr.pop(); // видаляємо останній елемент
+
+  arr.unshift(lastElement); // додаємо його на початок
+
+  return arr;
+}
+console.log(rotate4([5, 7, 9])); // [9, 5, 7]
+
+// 😒============================== ?? ===================================
+/* Напишіть функцію convert, яка приймає число і повертає масив цілих чисел,
+   що представляють це число.  Приклади:
+    convert(123)  -> [1, 2, 3]
+    convert(91)  ->  [9, 1]
+  Вважайте, що вхідні дані — це лише додатні цілі числа.
+*/
+// Soltution via String conversion and .split():
+/* Ідея рішення:
+    Маємо число n.
+    Перетворюємо його на рядок, щоб отримати окремі цифри.
+    Розбиваємо рядок на масив символів.
+    Перетворюємо кожен символ назад у число.
+  */
+function convert(num) {
+  // перетворюємо число на рядок, розбиваємо на символи,
+  // і перетворюємо кожен символ назад на число
+  return String(num).split("").map(Number);
+}
+console.log(convert(123)); // [1, 2, 3]
+console.log(convert(91)); // [9, 1]
+
+// Solution via while loop and modulo:
+/* Ідея:
+   - Використовуємо оператор % (залишок від ділення) для отримання останньої цифри.
+   - Використовуємо Math.floor(n / 10) для відсікання останньої цифри.
+   - Повторюємо, поки число не стане 0.
+   - Оскільки цифри виходять у зворотному порядку, наприкінці робимо reverse().
+   Перевага цього підходу — він працює напряму з числами, без проміжного рядка.
+   Це гарна практика для задач, де перетворення в рядок заборонене.
+*/
+function convert2(num) {
+  const result = []; // створюємо порожній масив для збереження цифр
+
+  // поки число більше 0
+  while (num > 0) {
+    result.push(num % 10); // додаємо останню цифру
+    // можна взяти останню цифру і одразу дoдати її на початок масиву
+    // типу result.unshift(num % 10);
+    num = Math.floor(num / 10); // видаляємо останню цифру числа
+  }
+
+  return result.reverse(); // перевертаємо, щоб отримати правильний порядок
+}
+console.log(convert2(29)); // [2, 9]
+
+// 😒============================== ?? ===================================
+/* Напишіть функцію sortString, яка приймає слово (рядок) і повертає це
+   слово з літерами, відсортованими в алфавітному порядку. Приклад:
+     sort('hello')  ->  ehllo
+*/
+// Solution via .split(), .sort(), .join():
+function sortString(str) {
+  // розбиваємо рядок на масив символів, сортуємо його, і з'єднуємо назад у рядок
+  return str.split("").sort().join("");
+
+  // можна і так: return [...str].sort().join("");
+  // або так: return Array.from(str).sort().join("");
+}
+console.log(sortString("hello")); // "ehllo"
+
+// Solution via .localeCompare() for proper alphabetical sorting:
+function sortString2(str) {
+  return str
+    .split("")
+    .sort((a, b) => a.localeCompare(b))
+    .join("");
+}
+console.log(sortString2("phoenix")); // "ehinoxp"
+/* localeCompare враховує локаль і регістр, тому сортування буде коректним 
+   навіть для літер із діакритикою (наприклад, українських). Також можна
+   додати параметри: a.localeCompare(b, 'uk', { sensitivity: 'base' }) — щоб
+   ігнорувати регістр.
+*/
+
+// Solution via charCodeAt() for numeric sorting of characters:
+function sortString(s) {
+  return s
+    .split("") // розбиваємо рядок на символи
+    .map((ch) => ch.charCodeAt(0)) // перетворюємо кожен символ у його код
+    .sort((a, b) => a - b) // сортуємо числові коди
+    .map((code) => String.fromCharCode(code)) // повертаємо символи назад
+    .join(""); // з’єднуємо у рядок
+}
+
+// 😒============================== ?? ===================================
+/* Максимальна частота появи. Напишіть функцію occurMax, яка приймає масив
+   цілих чисел і повертає те ціле число, що зустрічається найчастіше! Якщо
+   є кілька чисел із максимальною частотою появи, поверніть перше з них.
+*/
+// Solution via frequency map1:
+/* Алгоритм
+   1. Створюємо об’єкт (мапу) для підрахунку кількості кожного числа.
+   2. Ітеруємо масив зліва направо.
+      - Збільшуємо лічильник для кожного елемента.
+      - Відстежуємо maxCount і result.
+   3. Якщо новий елемент має більшу кількість → оновлюємо результат.
+   4. Якщо кількість лише дорівнює максимуму → залишаємо попередній (бо він був раніше).
+*/
+function occurMax1(arr) {
+  let counts = {}; // об'єкт для підрахунку частоти
+  let maxCount = 0; // змінна для максимальної частоти
+  let result = arr[0]; // масив непорожній
+
+  // ітеруємо по кожному числу в масиві
+  for (let num of arr) {
+    // якщо вже є → збільшуємо, інакше ставимо 1
+    counts[num] = (counts[num] || 0) + 1;
+
+    // якщо новий максимум → оновлюємо
+    if (counts[num] > maxCount) {
+      maxCount = counts[num];
+      result = num;
+    }
+    // якщо counts[num] == maxCount → нічого не змінюємо
+  }
+
+  return result;
+}
+console.log(occurMax1([4, 5, 4, 7, 5])); // 4
+
+// Solution via frequency map2:
+function occurMax2(arr) {
+  const frequency = {}; // об'єкт для підрахунку частоти
+
+  // підрахунок частоти кожного елемента
+  for (const num of arr) {
+    // якщо num вже є в об'єкті, збільшуємо на 1, інакше ініціалізуємо як 1
+    frequency[num] = (frequency[num] || 0) + 1;
+  }
+
+  // знаходження елемента з максимальною частотою
+  let maxFreq = 0; // змінна для збереження максимальної частоти
+  let result = null; // змінна для збереження числа з максимальною частотою
+
+  // ітеруємо по об'єкту частот
+  for (const [num, freq] of Object.entries(frequency)) {
+    // якщо поточна частота більша за maxFreq, оновлюємо maxFreq і result
+    if (freq > maxFreq) {
+      maxFreq = freq; // оновлюємо максимальну частоту
+      result = Number(num); // зберігаємо число з максимальною частотою (перетворюємо ключ у число)
+    }
+  }
+
+  return result; // повертаємо число з максимальною частотою
+}
+console.log(occurMax2([1, 2, 3, 2, 4, 2, 5])); // 2
+
+// Solution via .reduce():
+function occurMax(a) {
+  let counts = {}; // об'єкт для підрахунку частоти
+
+  // підрахунок частоти та знаходження числа з максимальною частотою
+  return a.reduce((result, num) => {
+    counts[num] = (counts[num] || 0) + 1;
+
+    // якщо новий максимум → оновлюємо результат
+    if (counts[num] > counts[result]) {
+      return num;
+    }
+    // якщо рівність → залишаємо попередній (бо він був раніше)
+    return result;
+  }, a[0]);
+}
+console.log(occurMax2([23, 22, 28, 26, 22, 23, 22])); // 22
 
 // Task 16. Memoization
 // RU: Создать функцию fiboMemo для вычисления чисел Фибоначчи по формуле
@@ -1473,7 +2077,7 @@ console.log(doubled); // Output: [2, 4, 6]
 // console.log(ucFirst('modest')); // Modest
 // =====================================================================
 
-// =================================== ?? ==================================
+// 😒============================== ?? ===================================
 /*  Знайдіть максимальну різницю між двома елементами заданого масиву при
     цьому не використовувати вбудовані методи.
 */

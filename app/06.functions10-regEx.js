@@ -388,7 +388,7 @@ const filteredStr = (string) =>
 let dashedStr = filteredStr(str6);
 console.log(dashedStr); // 255-255-78
 
-// 😒============================== 04 ===================================
+// 😒============================== 13 ===================================
 /* Створіть функцію alternateCase, яка приймає рядок літер на вхід і
    повертає новий рядок, де регістри чергуються. Перший символ має бути
    великим, другий — малим, третій — великим, i т. д. Якщо символи не є
@@ -406,3 +406,39 @@ function alternateCase3(str) {
   });
 }
 console.log(alternateCase3("BARABULKA")); // BaRaBuLkA
+
+// 😒============================== 14 ===================================
+/* Створіть функцію find(testString, test), яка має повертати позицію підрядка
+   test у рядку testString. Якщо другий параметр пропущено, використовуйте
+   значення за замовчуванням test = testString. Для рішення використайте
+   функційний вираз (Function Definition Expression — FDE). Зауважте, ще треба
+   перевірити чи аргументи є рядками а не іншим типом. Рішення має бути через
+   регулярний вираз. Тестові дані:
+    testString = 'abc', test = 'b', результат = 1
+    testString = 'abc', результат = 0
+    testString = 'abc', test = 'd', результат = -1
+    testString = 'abc', test = 'a', результат = 0
+    testString = 123, test = '2', результат = "First argument must be a string"
+*/
+// Solution:
+/* Якщо test — простий рядок, він знайде позиці; повертає -1, якщо не знайдено.*/
+const find1 = function (testString, test = testString) {
+  if (typeof testString !== "string" || typeof test !== "string") {
+    throw new TypeError("Arguments must be strings");
+  }
+  return testString.search(test);
+};
+console.log(find1("abc", "b")); // 1
+console.log(find1("abc")); // 0  (бо test = testString, тобто 'abc' у 'abc' → позиція 0)
+console.log(find1("abc", "d")); // -1
+console.log(find1("abc", "a")); // 0
+console.log(find1(123, "2")); // Arguments must be strings
+
+// Solution via .exec()
+const find2 = function (testString, test = testString) {
+  const regex = new RegExp(test);
+  const match = regex.exec(testString);
+  return match ? match.index : -1;
+};
+console.log(find2("abc", "c")); // 2
+console.log(find2("abc", "d")); // -1
